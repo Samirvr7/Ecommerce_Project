@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Registration Form</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+    </head>
+    <body>
+        <div class="registration-form">
+            <h1>Registration Form</h1>
+            <form action="{% url 'reg2' %}" method="POST">
+                {% csrf_token %}
+                <p>Full Name:</p>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            
+                <p>User Name:</p>
+                <input type="text" name="username" placeholder="User Name" required>
+            
+                <p>Email:</p>
+                <input type="email" name="email" placeholder="Email" required>
+            
+                <p>Password:</p>
+                <input type="password" name="password" placeholder="Password" required>
+            
+                <button type="submit">Register</button>
+            </form>
+            
+        </div>
+    </body>
+</html>

@@ -1,0 +1,15 @@
+<h2>Products in {{ category.name }}</h2>
+
+{% for product in products %}
+    <div>
+        <h3>{{ product.name }} - ₹{{ product.price }}</h3>
+        {% if product.image %}
+            <p>Debug Path: {{ product.image.url }}</p>  {# Debugging ke liye #}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200">
+        {% else %}
+            <p>No Image Available</p>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No products found in this category.</p>
+{% endfor %}

@@ -1,0 +1,48 @@
+{% load static %}  <!-- Load static files -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Sellers</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Best Sellers</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'shop' %}">Shop</a>
+            <a href="{% url 'best_sellers' %}">Best Sellers</a>
+            <a href="{% url 'cart' %}">Cart</a>
+        </nav>
+    </header>
+
+    <section class="products">
+        <div class="container">
+            <div class="row">
+                {% for product in best_sellers %}
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="product-card">
+                        <h4 class="product-name">{{ product.name }}</h4>
+                        <p class="price-text">Price: <span>${{ product.price }}</span></p>
+                        <div class="product-img">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="btn-group">
+                            <a href="{% url 'buy_now' product.id %}" class="buy-btn">Buy Now</a>
+                            <a href="{% url 'see_more' product.id %}" class="see-more-btn">See More</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No best-selling products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
